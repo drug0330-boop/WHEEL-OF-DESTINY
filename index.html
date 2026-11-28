@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d24">
+<title>Wheel of Destiny | Tarot</title>
+<style>
+:root{--bg:#100d24;--panel:#1c1736;--panel2:#272044;--gold:#e5c77b;--gold2:#a98745;--cream:#f5e9c9;--muted:#b8aecb;--violet:#8c70c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3b2c61 0,#17122f 42%,#0b0919 100%);color:var(--cream);font-family:Georgia,"Yu Mincho",serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:20px 16px 56px}
+header{text-align:center;padding:12px 0 22px}.eyebrow{letter-spacing:.32em;color:var(--gold);font:11px Arial,sans-serif}.brand{font-size:clamp(27px,6vw,46px);letter-spacing:.08em;margin:8px 0 4px;text-shadow:0 0 22px #9c7be866}.subtitle{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 22px}
+.tab,.btn{border:1px solid #756044;background:#211a3c;color:var(--cream);border-radius:999px;padding:10px 17px;font-size:13px}
+.tab.active,.btn.primary{background:linear-gradient(135deg,#8b6a36,#c6a85e);color:#1a1429;border-color:#e6ce91;font-weight:bold}
+.panel{background:linear-gradient(145deg,#211a3cdd,#151129ee);border:1px solid #78634288;border-radius:18px;padding:20px;box-shadow:0 16px 45px #0005;margin-bottom:16px}
+h2{font-size:20px;font-weight:normal;margin:0 0 8px;color:#f3dfaa}h3{font-size:16px;color:#e9d39a;font-weight:normal;margin:16px 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.spreads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.spread{background:#292144;border:1px solid #594a76;border-radius:12px;padding:13px;text-align:left;color:var(--cream);min-height:76px}.spread.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#382b52}.spread b{display:block;color:#f1d995;margin-bottom:5px}.spread small{color:var(--muted)}
+.deckzone{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:20px 0 8px}
+.deck{width:112px;height:174px;border:2px solid #d5b66e;border-radius:12px;background:repeating-linear-gradient(45deg,#282044 0 5px,#342753 5px 7px);box-shadow:0 10px 25px #0009;display:grid;place-items:center;position:relative;touch-action:pan-y;user-select:none}
+.deck:before{content:"✧";font-size:62px;color:#d9bd78;text-shadow:0 0 20px #caa85d}.deck:after{content:"TAROT";position:absolute;bottom:12px;letter-spacing:.25em;font-size:9px;color:#e8d39c}
+.deck.shuffling{animation:shake .18s infinite alternate}@keyframes shake{from{transform:rotate(-5deg) translateY(-3px)}to{transform:rotate(5deg) translateY(3px)}}
+.deckhint{max-width:270px}.deckhint strong{color:var(--gold);font-weight:normal}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.card{min-width:0;text-align:center;animation:reveal .55s ease both}@keyframes reveal{from{opacity:0;transform:translateY(20px) rotateY(70deg)}to{opacity:1;transform:none}}
+.tarot{aspect-ratio:2/3;border:1px solid #d9bd78;border-radius:10px;background:linear-gradient(150deg,#eee0b8,#cdbb91 48%,#a88c61);color:#2a2036;padding:7px;box-shadow:0 8px 20px #0008;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.tarot:before{content:"";position:absolute;inset:5px;border:1px solid #715b3d;pointer-events:none}.tarot .num{font:11px Arial;letter-spacing:.15em}.sigil{font-size:clamp(32px,7vw,53px);line-height:1.1;text-shadow:0 2px #fff8}.tarot .artname{font-size:12px;letter-spacing:.04em}.tarot .orn{font-size:10px;letter-spacing:.2em}.reversed .tarot{transform:rotate(180deg)}.position{font-size:11px;color:var(--gold);margin:7px 0 3px}.cardname{font-size:14px}.orient{font-size:11px;color:var(--muted)}
+.reading{line-height:1.85;font-size:14px;color:#e5d9c3}.reading p{margin:8px 0}.reading strong{color:#f0d58d;font-weight:normal}
+.hidden{display:none!important}
+.historyitem{border-top:1px solid #57486d;padding:13px 0}.historyitem:first-child{border-top:0}.historyitem button{background:none;border:0;color:var(--gold);padding:0;text-align:left}.pill{display:inline-block;border:1px solid #786342;border-radius:20px;padding:3px 8px;color:#d9c58f;font:10px Arial;margin:3px}
+footer{text-align:center;color:#827895;font:11px Arial;margin-top:28px}
+@media(max-width:520px){.app{padding:12px 12px 40px}.panel{padding:16px}.spreads{grid-template-columns:1fr 1fr}.deck{width:96px;height:150px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cardname{font-size:12px}.tarot{padding:5px}.sigil{font-size:34px}}
+</style>
+</head>
+<body><main class="app">
+<header><div class="eyebrow">✦ THE MYSTIC ART OF TAROT ✦</div><div class="brand">WHEEL OF DESTINY</div><div class="subtitle">78枚の象徴が紡ぐ、あなたへの物語</div></header>
+<nav><button class="tab active" data-view="draw">占う</button><button class="tab" data-view="library">カード図鑑</button><button class="tab" data-view="history">占い履歴</button></nav>
+<section id="drawView">
+<div class="panel">
+<h2>占いのかたちを選ぶ</h2><div class="muted">問いを心に思い浮かべ、スプレッドを選択してください。カードは毎回ランダムに選ばれます。</div>
+<div class="spreads">
+<button class="spread selected" data-spread="one"><b>Ⅰ ワンオラクル</b><small>今日の指針・一問一答 / 1枚</small></button>
+<button class="spread" data-spread="three"><b>Ⅱ スリーカード</b><small>過去・現在・未来 / 3枚</small></button>
+<button class="spread" data-spread="cross"><b>Ⅲ ファイブカード</b><small>状況・障害・助言・可能性 / 5枚</small></button>
+<button class="spread" data-spread="celtic"><b>Ⅳ ケルト十字</b><small>状況を多角的に読む / 10枚</small></button>
+</div>
+<label class="muted" for="question">占いたいこと（任意）</label><input id="question" placeholder="例：今の仕事で大切にすべきことは？" style="width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid #69587e;background:#100d24;color:#f5e9c9">
+<div class="deckzone"><div class="deck" id="deck" aria-label="シャッフルするカードデッキ"></div><div class="deckhint"><strong>カードを混ぜよう</strong><p class="muted">デッキを左右にスワイプ、または「シャッフル」ボタンを押してください。混ぜ終わったらカードを引けます。</p><div id="shuffleStatus" class="muted">シャッフル回数：0</div></div></div>
+<div class="actions"><button class="btn" id="shuffleBtn">✧ シャッフル</button><button class="btn primary" id="drawBtn">カードを引く</button></div>
+<div id="result"></div>
+</div></section>
+<section id="libraryView" class="hidden"><div class="panel"><h2>78枚のカード図鑑</h2><p class="muted">カードを選ぶと、象徴と正位置・逆位置の意味を確認できます。</p><div id="libraryGrid" class="cards"></div><div id="cardDetail" class="reading"></div></div></section>
+<section id="historyView" class="hidden"><div class="panel"><h2>占いの記録</h2><p class="muted">この端末のブラウザに保存されます。</p><div id="historyList"></div><button class="btn" id="clearHistory">履歴をすべて削除</button></div></section>
+<footer>Tarot is a tool for reflection, not a fixed prediction of the future.</footer>
+</main>
+<script>
+const majors=[
+["愚者","The Fool","始まり・自由・可能性","無計画・軽率・準備不足","🧳"],["魔術師","The Magician","意志・創造・実行力","才能の浪費・操作・自信不足","🪄"],["女教皇","The High Priestess","直感・静寂・潜在意識","秘密・迷い・直感の無視","☾"],["女帝","The Empress","豊穣・育成・愛情","過保護・依存・停滞","♛"],["皇帝","The Emperor","秩序・責任・安定","支配・頑固・融通のなさ","♜"],["法王","The Hierophant","伝統・学び・信頼","形式主義・反発・偏見","✥"],["恋人","The Lovers","選択・調和・絆","不一致・優柔不断・誘惑","♡"],["戦車","The Chariot","前進・意志・勝利","暴走・空回り・制御不能","⚔"],["力","Strength","勇気・忍耐・内なる強さ","弱気・焦り・感情の抑圧","♌"],["隠者","The Hermit","探求・内省・知恵","孤立・閉じこもり・頑なさ","🏮"],["運命の輪","Wheel of Fortune","転機・循環・好機","停滞・不運・変化への抵抗","☸"],["正義","Justice","公正・均衡・判断","不公平・偏った判断・責任回避","⚖"],["吊るされた男","The Hanged Man","視点の転換・受容・忍耐","徒労・犠牲の拒否・身動きが取れない","⟡"],["死神","Death","終わりと再生・変容・区切り","変化への執着・先延ばし","☠"],["節制","Temperance","調和・節度・融合","不均衡・極端・焦り","⚗"],["悪魔","The Devil","欲望・執着・誘惑","解放・依存からの脱却・自覚","⛓"],["塔","The Tower","崩壊・衝撃・真実の露呈","変化の先延ばし・内なる混乱","⚡"],["星","The Star","希望・癒やし・未来への信頼","失望・自信喪失・理想の揺らぎ","✧"],["月","The Moon","不安・幻想・無意識","霧が晴れる・真実への接近","☾"],["太陽","The Sun","成功・喜び・生命力","慢心・一時的な曇り・過信","☀"],["審判","Judgement","目覚め・再評価・再出発","後悔・決断の回避・自己批判","♢"],["世界","The World","完成・統合・達成","未完了・中途半端・次への準備","◎"]];
+const suits=[["ワンド","Wands","火","情熱・行動・創造","熱意・成長・挑戦","衝動・消耗・停滞","🔥"],["カップ","Cups","水","感情・愛情・関係","共感・喜び・つながり","感情過多・失望・閉鎖","🌊"],["ソード","Swords","風","思考・知性・葛藤","明晰さ・決断・真実","混乱・対立・考えすぎ","⚔"],["ペンタクル","Pentacles","地","仕事・物質・身体","実務・安定・積み重ね","停滞・浪費・不安定","✦"]];
+const ranks=[["エース","Ace","始まり・種"],["2","Two","選択・均衡"],["3","Three","協力・展開"],["4","Four","安定・基盤"],["5","Five","葛藤・変化"],["6","Six","調和・交換"],["7","Seven","試練・評価"],["8","Eight","熟達・前進"],["9","Nine","成熟・成果"],["10","Ten","完成・転換"],["ペイジ","Page","学び・知らせ"],["ナイト","Knight","行動・推進"],["クイーン","Queen","理解・受容"],["キング","King","統率・熟達"]];
+const cards=majors.map((m,i)=>({id:i,name:m[0],en:m[1],up:m[2],rev:m[3],sym:m[4],num:String(i).padStart(2,"0"),major:true,element:"大アルカナ",theme:m[2]}));
+suits.forEach((s,si)=>ranks.forEach((r,ri)=>{let theme=s[3]+"。"+r[2];cards.push({id:22+si*14+ri,name:s[0]+" "+r[0],en:s[1]+" "+r[1],up:s[4]+"。"+theme,rev:s[5]+"。"+theme,sym:s[6],num:r[0],major:false,element:s[2]+"のエレメント",theme:s[3]})}));
+const spreads={one:["今日の指針"],three:["過去","現在","未来"],cross:["現在の状況","障害・課題","意識すべきこと","助言","可能性"],celtic:["現在の状況","障害・交差する力","顕在意識","潜在意識","過去の基盤","近い未来","自分の姿勢","周囲の環境","希望と恐れ","総合的な帰結"]};
+let spread="one",shuffles=0,drawn=[];
+const $=id=>document.getElementById(id);
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tarotFace(c,rev){return `<div class="tarot"><div class="num">${c.num}</div><div class="sigil">${c.sym}</div><div class="orn">✧　✦　✧</div><div class="artname">${c.name}</div></div>`}
+function shuffle(){shuffles++;$("deck").classList.add("shuffling");$("shuffleStatus").textContent="シャッフル回数："+shuffles+"　✧";setTimeout(()=>$("deck").classList.remove("shuffling"),700);drawn=[];$("result").innerHTML="";$("drawBtn").textContent="カードを引く"}
+function readCard(c,rev){return rev?c.rev:c.up}
+function combinationText(cs){let names=cs.map(c=>c.name).join(" → ");let themes=cs.map(c=>c.major?c.up.split("・")[0]:c.theme.split("・")[0]);let unique=[...new Set(themes)];let text="カード全体では「"+unique.join("・")+"」がひとつの流れを形づくっています。";if(cs.some(c=>c.name==="運命の輪")&&cs.some(c=>c.name==="星"))text+=" 運命の輪と星の組み合わせは、変化の先に希望を見いだす象徴として読めます。";if(cs.some(c=>c.name==="塔")&&cs.some(c=>c.name==="死神"))text+=" 塔と死神が並ぶ場合、古い構造の大きな転換や手放しというテーマが強調されます。";if(cs.some(c=>c.name==="恋人")&&cs.some(c=>c.name==="正義"))text+=" 恋人と正義は、関係性や選択において誠実な判断を促す組み合わせです。";if(cs.length>=3)text+=" 前半のカードが示す背景を踏まえ、後半のカードを行動や展望として読むと、物語のつながりが見えやすくなります。";return "引いたカード："+names+"。"+text}
+function makeReading(cs,positions){let q=$("question").value.trim();let out=`<div class="panel" style="margin-top:20px"><h2>カードからのメッセージ</h2><p class="muted">${q?"問い："+escapeHtml(q):"問いを限定せず、現在の流れとして読み解きます。"}</p><div class="reading">`;cs.forEach((c,i)=>{let rev=drawn[i].rev;out+=`<h3>${positions[i]} — ${c.name} <span class="pill">${rev?"逆位置":"正位置"}</span></h3><p><strong>カードの象徴：</strong>${c.major?c.up:c.theme}</p><p><strong>${rev?"逆位置":"正位置"}の意味：</strong>${readCard(c,rev)}</p><p>${rev?"このカードは、テーマが滞ったり内側に向かったりしていないかを見直すきっかけです。":"このカードは、テーマが比較的素直に表れている状態を示すものとして読めます。"}</p>`});out+=`<h3>組み合わせの読み解き</h3><p>${combinationText(cs)}</p><p><strong>読み解きのヒント：</strong>カードは未来を確定するものではありません。今の状況を振り返り、自分が選べる行動を考えるための象徴として活用してください。</p></div><div class="actions"><button class="btn" id="againBtn">もう一度占う</button></div></div>`;return out}
+function draw(){let n=spreads[spread].length;let deck=shuffleArray([...cards]);drawn=deck.slice(0,n).map(c=>({card:c,rev:Math.random()<.28}));let cs=drawn.map(x=>x.card),pos=spreads[spread];let out=`<h3 style="margin-top:22px">あなたのカード</h3><div class="cards">`;drawn.forEach((x,i)=>{out+=`<div class="card ${x.rev?"reversed":""}">${tarotFace(x.card,x.rev)}<div class="position">${pos[i]}</div><div class="cardname">${x.card.name}</div><div class="orient">${x.rev?"逆位置":"正位置"}</div></div>`});out+="</div>"+makeReading(cs,pos);$("result").innerHTML=out;$("againBtn").onclick=()=>{drawn=[];$("result").innerHTML="";$("drawBtn").textContent="カードを引く"};saveHistory(cs,pos);$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+function saveHistory(cs,pos){let h=JSON.parse(localStorage.getItem("tarotHistory")||"[]");h.unshift({date:new Date().toLocaleString("ja-JP"),question:$("question").value.trim(),spread,items:drawn.map((x,i)=>({id:x.card.id,rev:x.rev,pos:pos[i]}))});localStorage.setItem("tarotHistory",JSON.stringify(h.slice(0,50)))}
+function renderHistory(){let h=JSON.parse(localStorage.getItem("tarotHistory")||"[]");$("historyList").innerHTML=h.length?h.map((v,i)=>`<div class="historyitem"><button data-history="${i}">${escapeHtml(v.date)} — ${v.items.map(x=>cards[x.id].name+(x.rev?"（逆）":"")).join(" / ")}</button><div class="muted">${escapeHtml(v.question||"質問なし")} ・ ${v.items.length}枚引き</div></div>`).join(""):"<p class='muted'>まだ履歴はありません。占いをすると、ここに記録されます。</p>";document.querySelectorAll("[data-history]").forEach(b=>b.onclick=()=>{let v=h[+b.dataset.history];let cs=v.items.map(x=>cards[x.id]);drawn=v.items.map(x=>({card:cards[x.id],rev:x.rev}));$("question").value=v.question||"";spread=v.spread;$("result").innerHTML=makeReading(cs,v.items.map(x=>x.pos));$("result").scrollIntoView({behavior:"smooth"})})}
+function renderLibrary(){let g=$("libraryGrid");g.innerHTML=cards.map(c=>`<button class="card" data-card="${c.id}" style="background:none;border:0;color:inherit;padding:0"><div class="tarot"><div class="num">${c.num}</div><div class="sigil">${c.sym}</div><div class="orn">✧　✦　✧</div><div class="artname">${c.name}</div></div><div class="cardname">${c.name}</div></button>`).join("");g.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>{let c=cards[+b.dataset.card];$("cardDetail").innerHTML=`<h3>${c.name} / ${c.en}</h3><p><strong>象徴：</strong>${c.major?c.up:c.theme}</p><p><strong>正位置：</strong>${c.up}</p><p><strong>逆位置：</strong>${c.rev}</p><p><strong>分類：</strong>${c.major?"大アルカナ":c.element}</p>`;$("cardDetail").scrollIntoView({behavior:"smooth"})})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["draw","library","history"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==b.dataset.view));if(b.dataset.view==="history")renderHistory();if(b.dataset.view==="library")renderLibrary()});
+document.querySelectorAll(".spread").forEach(b=>b.onclick=()=>{spread=b.dataset.spread;document.querySelectorAll(".spread").forEach(x=>x.classList.toggle("selected",x===b))});
+$("shuffleBtn").onclick=shuffle;$("drawBtn").onclick=draw;$("clearHistory").onclick=()=>{if(confirm("占い履歴をすべて削除しますか？")){localStorage.removeItem("tarotHistory");renderHistory()}};
+let startX=0;const deckEl=$("deck");deckEl.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});deckEl.addEventListener("touchend",e=>{if(Math.abs(e.changedTouches[0].clientX-startX)>18)shuffle()},{passive:true});deckEl.addEventListener("pointerdown",()=>{});
+renderLibrary();
+</script></body></html>
