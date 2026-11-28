@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d24">
+<title>Wheel of Destiny | Tarot</title>
+<style>
+:root{--bg:#100d24;--panel:#1c1736;--panel2:#272044;--gold:#e5c77b;--gold2:#a98745;--cream:#f5e9c9;--muted:#b8aecb;--violet:#8c70c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3b2c61 0,#17122f 42%,#0b0919 100%);color:var(--cream);font-family:Georgia,"Yu Mincho",serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:20px 16px 56px}
+header{text-align:center;padding:12px 0 22px}.eyebrow{letter-spacing:.32em;color:var(--gold);font:11px Arial,sans-serif}.brand{font-size:clamp(27px,6vw,46px);letter-spacing:.08em;margin:8px 0 4px;text-shadow:0 0 22px #9c7be866}.subtitle{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 22px}
+.tab,.btn{border:1px solid #756044;background:#211a3c;color:var(--cream);border-radius:999px;padding:10px 17px;font-size:13px}
+.tab.active,.btn.primary{background:linear-gradient(135deg,#8b6a36,#c6a85e);color:#1a1429;border-color:#e6ce91;font-weight:bold}
+.panel{background:linear-gradient(145deg,#211a3cdd,#151129ee);border:1px solid #78634288;border-radius:18px;padding:20px;box-shadow:0 16px 45px #0005;margin-bottom:16px}
+h2{font-size:20px;font-weight:normal;margin:0 0 8px;color:#f3dfaa}h3{font-size:16px;color:#e9d39a;font-weight:normal;margin:16px 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.spreads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.spread{background:#292144;border:1px solid #594a76;border-radius:12px;padding:13px;text-align:left;color:var(--cream);min-height:76px}.spread.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#382b52}.spread b{display:block;color:#f1d995;margin-bottom:5px}.spread small{color:var(--muted)}
+.deckzone{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:20px 0 8px}
+.deck{width:112px;height:179px;border-radius:9px;overflow:hidden;box-shadow:0 10px 25px #0009;touch-action:pan-y;user-select:none}.deck svg{width:100%;height:100%;display:block}
+.deck.shuffling{animation:shake .18s infinite alternate}@keyframes shake{from{transform:rotate(-5deg) translateY(-3px)}to{transform:rotate(5deg) translateY(3px)}}
+.deckhint{max-width:270px}.deckhint strong{color:var(--gold);font-weight:normal}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.card{min-width:0;text-align:center;animation:reveal .55s ease both}@keyframes reveal{from{opacity:0;transform:translateY(20px) rotateY(70deg)}to{opacity:1;transform:none}}
+.tarot{aspect-ratio:5/8;border-radius:9px;overflow:hidden;box-shadow:0 8px 20px #0008,0 0 14px #caa85d44}.art{display:block;width:100%;height:100%}
+.ink{fill:none;stroke:url(#gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ink .f{fill:url(#gold)}.frame{fill:none;stroke:url(#gold);stroke-width:1.5}.art text{fill:#f3dfaa;text-anchor:middle;font-family:Georgia,"Yu Mincho",serif}.reversed .tarot{transform:rotate(180deg)}
+.position{font-size:11px;color:var(--gold);margin:7px 0 3px}.cardname{font-size:14px}.orient{font-size:11px;color:var(--muted)}
+.reading{line-height:1.85;font-size:14px;color:#e5d9c3}.reading p{margin:8px 0}.reading strong{color:#f0d58d;font-weight:normal}
+.hidden{display:none!important}
+.historyitem{border-top:1px solid #57486d;padding:13px 0}.historyitem:first-child{border-top:0}.historyitem button{background:none;border:0;color:var(--gold);padding:0;text-align:left}.pill{display:inline-block;border:1px solid #786342;border-radius:20px;padding:3px 8px;color:#d9c58f;font:10px Arial;margin:3px}
+footer{text-align:center;color:#827895;font:11px Arial;margin-top:28px}
+@media(max-width:520px){.app{padding:12px 12px 40px}.panel{padding:16px}.spreads{grid-template-columns:1fr 1fr}.deck{width:96px;height:154px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cardname{font-size:12px}}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="320"><stop offset="0" stop-color="#fff0bd"/><stop offset=".35" stop-color="#d9b565"/><stop offset=".65" stop-color="#f7e3a1"/><stop offset="1" stop-color="#b88f45"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#b79cff" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>
+<main class="app">
+<header><div class="eyebrow">✦ THE MYSTIC ART OF TAROT ✦</div><div class="brand">WHEEL OF DESTINY</div><div class="subtitle">78枚の象徴が紡ぐ、あなたへの物語</div></header>
+<nav><button class="tab active" data-view="draw">占う</button><button class="tab" data-view="library">カード図鑑</button><button class="tab" data-view="history">占い履歴</button></nav>
+<section id="drawView">
+<div class="panel">
+<h2>占いのかたちを選ぶ</h2><div class="muted">問いを心に思い浮かべ、スプレッドを選択してください。カードは毎回ランダムに選ばれます。</div>
+<div class="spreads">
+<button class="spread selected" data-spread="one"><b>Ⅰ ワンオラクル</b><small>今日の指針・一問一答 / 1枚</small></button>
+<button class="spread" data-spread="three"><b>Ⅱ スリーカード</b><small>過去・現在・未来 / 3枚</small></button>
+<button class="spread" data-spread="cross"><b>Ⅲ ファイブカード</b><small>状況・障害・助言・可能性 / 5枚</small></button>
+<button class="spread" data-spread="celtic"><b>Ⅳ ケルト十字</b><small>状況を多角的に読む / 10枚</small></button>
+</div>
+<label class="muted" for="question">占いたいこと（任意）</label><input id="question" placeholder="例：今の仕事で大切にすべきことは？" style="width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid #69587e;background:#100d24;color:#f5e9c9">
+<div class="deckzone"><div class="deck" id="deck" aria-label="シャッフルするカードデッキ"></div><div class="deckhint"><strong>カードを混ぜよう</strong><p class="muted">デッキを左右にスワイプ、または「シャッフル」ボタンを押してください。混ぜ終わったらカードを引けます。</p><div id="shuffleStatus" class="muted">シャッフル回数：0</div></div></div>
+<div class="actions"><button class="btn" id="shuffleBtn">✧ シャッフル</button><button class="btn primary" id="drawBtn">カードを引く</button></div>
+<div id="result"></div>
+</div></section>
+<section id="libraryView" class="hidden"><div class="panel"><h2>78枚のカード図鑑</h2><p class="muted">カードを選ぶと、象徴と正位置・逆位置の意味を確認できます。</p><div id="libraryGrid" class="cards"></div><div id="cardDetail" class="reading"></div></div></section>
+<section id="historyView" class="hidden"><div class="panel"><h2>占いの記録</h2><p class="muted">この端末のブラウザに保存されます。</p><div id="historyList"></div><button class="btn" id="clearHistory">履歴をすべて削除</button></div></section>
+<footer>Tarot is a tool for reflection, not a fixed prediction of the future.</footer>
+</main>
+<script>
+const majors=[
+["愚者","The Fool","始まり・自由・可能性","無計画・軽率・準備不足","🧳"],["魔術師","The Magician","意志・創造・実行力","才能の浪費・操作・自信不足","🪄"],["女教皇","The High Priestess","直感・静寂・潜在意識","秘密・迷い・直感の無視","☾"],["女帝","The Empress","豊穣・育成・愛情","過保護・依存・停滞","♛"],["皇帝","The Emperor","秩序・責任・安定","支配・頑固・融通のなさ","♜"],["法王","The Hierophant","伝統・学び・信頼","形式主義・反発・偏見","✥"],["恋人","The Lovers","選択・調和・絆","不一致・優柔不断・誘惑","♡"],["戦車","The Chariot","前進・意志・勝利","暴走・空回り・制御不能","⚔"],["力","Strength","勇気・忍耐・内なる強さ","弱気・焦り・感情の抑圧","♌"],["隠者","The Hermit","探求・内省・知恵","孤立・閉じこもり・頑なさ","🏮"],["運命の輪","Wheel of Fortune","転機・循環・好機","停滞・不運・変化への抵抗","☸"],["正義","Justice","公正・均衡・判断","不公平・偏った判断・責任回避","⚖"],["吊るされた男","The Hanged Man","視点の転換・受容・忍耐","徒労・犠牲の拒否・身動きが取れない","⟡"],["死神","Death","終わりと再生・変容・区切り","変化への執着・先延ばし","☠"],["節制","Temperance","調和・節度・融合","不均衡・極端・焦り","⚗"],["悪魔","The Devil","欲望・執着・誘惑","解放・依存からの脱却・自覚","⛓"],["塔","The Tower","崩壊・衝撃・真実の露呈","変化の先延ばし・内なる混乱","⚡"],["星","The Star","希望・癒やし・未来への信頼","失望・自信喪失・理想の揺らぎ","✧"],["月","The Moon","不安・幻想・無意識","霧が晴れる・真実への接近","☾"],["太陽","The Sun","成功・喜び・生命力","慢心・一時的な曇り・過信","☀"],["審判","Judgement","目覚め・再評価・再出発","後悔・決断の回避・自己批判","♢"],["世界","The World","完成・統合・達成","未完了・中途半端・次への準備","◎"]];
+const suits=[["ワンド","Wands","火","情熱・行動・創造","熱意・成長・挑戦","衝動・消耗・停滞","🔥"],["カップ","Cups","水","感情・愛情・関係","共感・喜び・つながり","感情過多・失望・閉鎖","🌊"],["ソード","Swords","風","思考・知性・葛藤","明晰さ・決断・真実","混乱・対立・考えすぎ","⚔"],["ペンタクル","Pentacles","地","仕事・物質・身体","実務・安定・積み重ね","停滞・浪費・不安定","✦"]];
+const ranks=[["エース","Ace","始まり・種"],["2","Two","選択・均衡"],["3","Three","協力・展開"],["4","Four","安定・基盤"],["5","Five","葛藤・変化"],["6","Six","調和・交換"],["7","Seven","試練・評価"],["8","Eight","熟達・前進"],["9","Nine","成熟・成果"],["10","Ten","完成・転換"],["ペイジ","Page","学び・知らせ"],["ナイト","Knight","行動・推進"],["クイーン","Queen","理解・受容"],["キング","King","統率・熟達"]];
+const cards=majors.map((m,i)=>({id:i,name:m[0],en:m[1],up:m[2],rev:m[3],sym:m[4],num:String(i).padStart(2,"0"),major:true,element:"大アルカナ",theme:m[2]}));
+suits.forEach((s,si)=>ranks.forEach((r,ri)=>{let theme=s[3]+"。"+r[2];cards.push({id:22+si*14+ri,name:s[0]+" "+r[0],en:s[1]+" "+r[1],up:s[4]+"。"+theme,rev:s[5]+"。"+theme,sym:s[6],num:r[0],major:false,element:s[2]+"のエレメント",theme:s[3]})}));
+const spreads={one:["今日の指針"],three:["過去","現在","未来"],cross:["現在の状況","障害・課題","意識すべきこと","助言","可能性"],celtic:["現在の状況","障害・交差する力","顕在意識","潜在意識","過去の基盤","近い未来","自分の姿勢","周囲の環境","希望と恐れ","総合的な帰結"]};
+let spread="one",shuffles=0,drawn=[];
+const $=id=>document.getElementById(id);
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* ===== オリジナルカードアート (SVG) ===== */
+const P=(d,f)=>`<path d="${d}"${f?' class="f"':''}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}"${f?' class="f"':''}/>`;
+const star=(x,y,R,r,n,f=1)=>{let d="";for(let i=0;i<n*2;i++){let a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;d+=(i?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}return P(d+"Z",f)};
+const rays=(x,y,a,b,n)=>{let s="";for(let i=0;i<n;i++){let t=Math.PI*2*i/n,l=i%2?b-9:b;s+=P(`M${(x+a*Math.cos(t)).toFixed(1)} ${(y+a*Math.sin(t)).toFixed(1)}L${(x+l*Math.cos(t)).toFixed(1)} ${(y+l*Math.sin(t)).toFixed(1)}`)}return s};
+const moon=(x,y,r)=>P(`M${x} ${y-r}A${r} ${r} 0 1 0 ${x} ${y+r}A${r*1.35} ${r*1.35} 0 0 1 ${x} ${y-r}Z`,1);
+const at=(x,y,s,g,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${g}</g>`;
+/* スートの紋章（中心0,0 / 約40×60） */
+const SUIT=[
+ P("M-3 30L-2 -18H2L3 30Z",1)+P("M0 -34C12 -24 9 -14 0 -12C-9 -14 -12 -22 0 -34Z")+P("M-2 -2C-14 -2 -16 -10 -15 -14C-7 -14 -3 -9 -2 -2M2 10C14 10 16 2 15 -2C7 -2 3 3 2 10"),
+ P("M-19 -24H19C19 -4 10 5 0 5S-19 -4 -19 -24ZM0 5V22M-13 27C-8 20 8 20 13 27Z")+P("M0 -19C5 -12 7 -9 7 -6A7 7 0 0 1 -7 -6C-7 -9 -5 -12 0 -19Z",1),
+ P("M0 -34L5 -24L3 13H-3L-5 -24ZM0 -25V10")+P("M-15 13H15L12 18H-12Z",1)+P("M0 18V29")+C(0,32,3.5,1),
+ C(0,0,22)+C(0,0,18)+star(0,0,16,6.2,5,0)+C(0,0,3,1)];
+const ART=[
+/*0 愚者*/ C(150,55,18)+rays(150,55,23,37,16)+P("M20 215L112 215L132 232L128 280M20 232L96 232")+P("M62 212L128 96")+C(132,88,15)+P("M121 77Q132 66 143 77")+star(58,70,12,3,4)+star(88,112,7,2,4)+P("M62 190q-12-16 0-26q12 10 0 26M62 190v22"),
+/*1 魔術師*/ P("M78 74C78 56 100 56 100 74S122 92 122 74S100 56 100 74S78 92 78 74Z")+P("M40 205H160M50 205V250M150 205V250")+at(58,176,.75,SUIT[0])+at(86,182,.7,SUIT[1])+at(116,176,.7,SUIT[2])+at(144,184,.7,SUIT[3])+P("M100 98V142")+star(100,120,15,4,4),
+/*2 女教皇*/ P("M36 70V245M54 70V245M146 70V245M164 70V245M28 70H62M138 70H172M28 245H62M138 245H172")+moon(104,108,24)+C(100,166,22)+P("M100 144V188M78 166H122")+P("M60 215Q100 195 140 215M60 230Q100 210 140 230")+star(100,66,9,3,6),
+/*3 女帝*/ P("M64 100L70 66L86 84L100 56L114 84L130 66L136 100Z")+C(70,60,3,1)+C(100,50,3,1)+C(130,60,3,1)+C(100,157,32)+P("M100 189V232M80 212H120")+[-1,1].map(k=>[0,1,2,3,4].map(i=>P(`M${100+k*58} ${232-i*24}q${k*18} -8 ${k*14} -26q${-k*18} 6 ${-k*14} 26`)).join("")+P(`M${100+k*58} 250V108`)).join(""),
+/*4 皇帝*/ P("M66 98V66L83 80L100 56L117 80L134 66V98Z")+P("M50 250V120H150V250M62 250V134H138V250")+C(100,186,15)+P("M100 201V230M91 219H109")+P("M50 120C20 105 20 150 42 146C54 142 48 126 38 132M150 120C180 105 180 150 158 146C146 142 152 126 162 132"),
+/*5 法王*/ P("M100 62V230M82 90H118M72 120H128M62 150H138")+C(100,56,7,1)+at(76,240,1,C(0,0,10)+P("M7 7L38 38M28 28l7-7M35 35l7-7"))+at(124,240,1,C(0,0,10)+P("M-7 7L-38 38M-28 28l-7-7M-35 35l-7-7")),
+/*6 恋人*/ C(100,76,21)+rays(100,76,26,42,20)+C(78,180,38)+C(122,180,38)+P("M100 206C74 188 80 164 92 166Q100 168 100 177Q100 168 108 166C120 164 126 188 100 206Z",1),
+/*7 戦車*/ P("M52 150H148L136 205H64ZM60 150Q100 92 140 150")+star(100,135,13,5,8)+C(60,226,24)+C(140,226,24)+rays(60,226,4,24,8)+rays(140,226,4,24,8)+P("M100 56L112 88H88Z")+P("M100 88V108"),
+/*8 力*/ P("M76 74C76 58 100 58 100 74S124 90 124 74S100 58 100 74S76 90 76 74Z")+rays(100,176,43,70,28)+C(100,176,42)+P("M78 160q9-8 17 0M105 160q9-8 17 0M92 180H108L100 190ZM100 190v8M84 200q8 8 16-2q8 10 16 2"),
+/*9 隠者*/ P("M100 62V92M86 92H114M82 104H118L126 170H74ZM74 170H126L116 182H84Z")+C(100,92,0)+star(100,137,24,10,6)+rays(100,137,38,60,12)+P("M24 262L70 205L96 240L128 200L176 262Z"),
+/*10 運命の輪*/ C(100,160,66)+C(100,160,52)+C(100,160,17)+rays(100,160,17,52,8)+star(100,160,11,4,8)+[0,1,2,3].map(i=>C(100+59*Math.cos(i*Math.PI/2),160+59*Math.sin(i*Math.PI/2),4,1)).join("")+moon(46,66,11)+star(154,66,12,5,8)+star(46,252,9,3,4)+star(154,252,9,3,4),
+/*11 正義*/ P("M100 62V245M74 245H126M42 108H158")+C(100,108,7,1)+star(100,58,10,4,4)+P("M42 108L24 165H60ZM158 108L140 165H176Z")+P("M22 165Q42 192 62 165ZM138 165Q158 192 178 165Z",1),
+/*12 吊るされた男*/ P("M36 70H164M48 70V260M152 70V260M100 70V108")+P("M100 108V180M100 130L128 150L100 154M100 180L76 205M100 180L124 205")+C(100,225,13)+C(100,225,23)+rays(100,225,27,36,16),
+/*13 死神*/ P("M66 118C66 66 134 66 134 118C134 138 124 140 120 150V166H80V150C76 140 66 138 66 118Z")+C(85,117,10,1)+C(115,117,10,1)+P("M100 130l-6 12h12ZM90 166v-10M100 166v-10M110 166v-10")+P("M52 255L148 182")+P("M148 182Q118 168 94 188Q122 178 142 192Z",1)+C(62,210,5)+[0,1,2,3,4].map(i=>C(62+9*Math.cos(i*1.257),210+9*Math.sin(i*1.257),5)).join(""),
+/*14 節制*/ at(62,105,1.25,SUIT[1],35)+at(138,205,1.25,SUIT[1],35)+P("M86 112C130 120 80 170 122 188M94 104C150 112 96 170 134 182")+star(100,60,14,5,7)+P("M30 258q17-12 35 0t35 0t35 0t35 0"),
+/*15 悪魔*/ P("M68 118C30 110 34 66 52 56C46 82 62 96 84 100M132 118C170 110 166 66 148 56C154 82 138 96 116 100")+C(100,145,52)+star(100,145,-48,-19,5,0)+C(76,225,10)+C(90,235,10)+C(104,240,10)+C(118,235,10)+C(132,225,10),
+/*16 塔*/ P("M70 258L78 118H122L130 258ZM72 118V102H84V110H94V102H106V110H116V102H128V118")+P("M92 150q8-12 16 0v14H92ZM90 258v-24q10-14 20 0v24")+P("M170 52L124 82L142 86L110 112L166 80L148 76Z",1)+[[46,130],[52,170],[158,140],[148,190],[38,210]].map(a=>star(a[0],a[1],6,2,4)).join(""),
+/*17 星*/ star(100,120,52,15,8)+C(100,120,10)+[[40,70],[160,70],[34,140],[166,140],[56,188],[144,188],[100,52]].map(a=>star(a[0],a[1],11,4,8)).join("")+P("M26 220q18-12 37 0t37 0t37 0t37 0M26 238q18-12 37 0t37 0t37 0t37 0M26 256q18-12 37 0t37 0t37 0t37 0"),
+/*18 月*/ C(100,105,40)+moon(104,105,32)+rays(100,105,45,60,28)+P("M28 245V185H54V245M32 185V174H50V185M146 245V185H172V245M150 185V174H168V185")+P("M100 262C70 240 128 224 96 200S104 180 100 168"),
+/*19 太陽*/ rays(100,150,48,82,32)+C(100,150,43)+P("M80 140q8-8 16 0M104 140q8-8 16 0M100 146v14h-6M84 170q16 14 32 0")+P("M30 262q35-25 70 0t70 0"),
+/*20 審判*/ P("M46 72L124 120L116 134L44 82ZM124 120Q156 108 170 150Q134 164 116 134")+P("M150 160q10 16-4 30M166 155q18 26-2 52")+[55,100,145].map(x=>C(x,205,10)+P(`M${x} 216V240M${x} 224L${x-18} 200M${x} 224L${x+18} 200`)+P(`M${x-20} 242H${x+20}V262H${x-20}Z`)).join(""),
+/*21 世界*/ `<ellipse cx="100" cy="157" rx="55" ry="88"/><ellipse cx="100" cy="157" rx="43" ry="75"/>`+Array.from({length:22},(_,i)=>{let a=i*Math.PI/11;return C((100+49*Math.cos(a)).toFixed(1),(157+81.5*Math.sin(a)).toFixed(1),3,1)}).join("")+C(100,157,28)+`<ellipse cx="100" cy="157" rx="12" ry="28"/>`+P("M72 157H128")+star(34,64,10,4,4)+star(166,64,10,4,4)+star(34,252,10,4,4)+star(166,252,10,4,4)];
+const PIPS=[[[100,155]],[[100,100],[100,215]],[[100,90],[62,205],[138,205]],[[62,100],[138,100],[62,215],[138,215]],[[58,95],[142,95],[100,157],[58,220],[142,220]],[[65,90],[135,90],[65,157],[135,157],[65,224],[135,224]],[[58,88],[142,88],[100,122],[58,157],[142,157],[58,226],[142,226]],[[65,85],[135,85],[65,133],[135,133],[65,181],[135,181],[65,229],[135,229]],[[50,92],[100,92],[150,92],[50,157],[100,157],[150,157],[50,222],[100,222],[150,222]],[[55,82],[145,82],[55,128],[145,128],[100,105],[100,205],[55,182],[145,182],[55,232],[145,232]]];
+const COURT=[ /* ペイジ・ナイト・クイーン・キング */
+ P("M70 92Q100 55 130 92ZM118 76Q150 50 158 62Q140 66 130 90"),
+ P("M72 100C72 55 128 55 128 100V108H72ZM72 90H128M100 62Q130 34 152 58Q126 52 112 66"),
+ P("M66 100L60 66L84 82L100 54L116 82L140 66L134 100Z")+C(60,62,4,1)+C(100,48,4,1)+C(140,62,4,1),
+ P("M64 100V64L82 80L100 52L118 80L136 64V100ZM64 90H136")+P("M100 52V36M92 43H108")];
+const ELEM=["#4a1f24","#14334f","#26304a","#1f3b2c"];
+const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+function cardArt(c){
+ let art,bg="#231a48",label;
+ if(c.major){art=ART[c.id];label=ROMAN[c.id]}
+ else{const si=Math.floor((c.id-22)/14),ri=(c.id-22)%14;bg=ELEM[si];
+  if(ri<10){const n=ri+1,s=n===1?2.4:n<4?1.35:n<7?1:n<9?.8:.72;art=(n===1?rays(100,155,66,90,32):"")+PIPS[ri].map(p=>at(p[0],p[1],s,SUIT[si])).join("");label=n===1?"ACE":ROMAN[n]}
+  else{art=COURT[ri-10]+C(100,175,58)+C(100,175,51)+at(100,175,1.35,SUIT[si])+P("M45 258Q100 224 155 258");label=["PAGE","KNIGHT","QUEEN","KING"][ri-10]}}
+ const sky=Array.from({length:26},(_,i)=>`<circle cx="${18+(i*67+c.id*31)%164}" cy="${42+(i*101+c.id*17)%224}" r="${i%5?.7:1.4}" fill="#fff3cf" opacity="${i%3?.35:.7}"/>`).join("");
+ return `<svg class="art" viewBox="0 0 200 320" role="img" aria-label="${c.name}"><rect width="200" height="320" fill="${bg}"/><ellipse cx="100" cy="155" rx="105" ry="140" fill="url(#glow)"/>${sky}<g class="ink">${art}</g><g class="frame"><rect x="5" y="5" width="190" height="310" rx="9"/><rect x="11" y="11" width="178" height="298" rx="5"/><path d="M11 34Q34 34 34 11M166 11Q166 34 189 34M189 286Q166 286 166 309M34 309Q34 286 11 286M11 276H189"/></g><text x="100" y="31" font-size="15" letter-spacing="2">${label}</text><text x="100" y="298" font-size="${c.name.length>9?15:18}">${c.name}</text></svg>`}
+function tarotFace(c){return `<div class="tarot">${cardArt(c)}</div>`}
+function shuffle(){shuffles++;$("deck").classList.add("shuffling");$("shuffleStatus").textContent="シャッフル回数："+shuffles+"　✧";setTimeout(()=>$("deck").classList.remove("shuffling"),700);drawn=[];$("result").innerHTML="";$("drawBtn").textContent="カードを引く"}
+function readCard(c,rev){return rev?c.rev:c.up}
+function combinationText(cs){let names=cs.map(c=>c.name).join(" → ");let themes=cs.map(c=>c.major?c.up.split("・")[0]:c.theme.split("・")[0]);let unique=[...new Set(themes)];let text="カード全体では「"+unique.join("・")+"」がひとつの流れを形づくっています。";if(cs.some(c=>c.name==="運命の輪")&&cs.some(c=>c.name==="星"))text+=" 運命の輪と星の組み合わせは、変化の先に希望を見いだす象徴として読めます。";if(cs.some(c=>c.name==="塔")&&cs.some(c=>c.name==="死神"))text+=" 塔と死神が並ぶ場合、古い構造の大きな転換や手放しというテーマが強調されます。";if(cs.some(c=>c.name==="恋人")&&cs.some(c=>c.name==="正義"))text+=" 恋人と正義は、関係性や選択において誠実な判断を促す組み合わせです。";if(cs.length>=3)text+=" 前半のカードが示す背景を踏まえ、後半のカードを行動や展望として読むと、物語のつながりが見えやすくなります。";return "引いたカード："+names+"。"+text}
+function makeReading(cs,positions){let q=$("question").value.trim();let out=`<div class="panel" style="margin-top:20px"><h2>カードからのメッセージ</h2><p class="muted">${q?"問い："+escapeHtml(q):"問いを限定せず、現在の流れとして読み解きます。"}</p><div class="reading">`;cs.forEach((c,i)=>{let rev=drawn[i].rev;out+=`<h3>${positions[i]} — ${c.name} <span class="pill">${rev?"逆位置":"正位置"}</span></h3><p><strong>カードの象徴：</strong>${c.major?c.up:c.theme}</p><p><strong>${rev?"逆位置":"正位置"}の意味：</strong>${readCard(c,rev)}</p><p>${rev?"このカードは、テーマが滞ったり内側に向かったりしていないかを見直すきっかけです。":"このカードは、テーマが比較的素直に表れている状態を示すものとして読めます。"}</p>`});out+=`<h3>組み合わせの読み解き</h3><p>${combinationText(cs)}</p><p><strong>読み解きのヒント：</strong>カードは未来を確定するものではありません。今の状況を振り返り、自分が選べる行動を考えるための象徴として活用してください。</p></div><div class="actions"><button class="btn" id="againBtn">もう一度占う</button></div></div>`;return out}
+function draw(){let n=spreads[spread].length;let deck=shuffleArray([...cards]);drawn=deck.slice(0,n).map(c=>({card:c,rev:Math.random()<.28}));let cs=drawn.map(x=>x.card),pos=spreads[spread];let out=`<h3 style="margin-top:22px">あなたのカード</h3><div class="cards">`;drawn.forEach((x,i)=>{out+=`<div class="card ${x.rev?"reversed":""}">${tarotFace(x.card,x.rev)}<div class="position">${pos[i]}</div><div class="cardname">${x.card.name}</div><div class="orient">${x.rev?"逆位置":"正位置"}</div></div>`});out+="</div>"+makeReading(cs,pos);$("result").innerHTML=out;$("againBtn").onclick=()=>{drawn=[];$("result").innerHTML="";$("drawBtn").textContent="カードを引く"};saveHistory(cs,pos);$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+function saveHistory(cs,pos){let h=JSON.parse(localStorage.getItem("tarotHistory")||"[]");h.unshift({date:new Date().toLocaleString("ja-JP"),question:$("question").value.trim(),spread,items:drawn.map((x,i)=>({id:x.card.id,rev:x.rev,pos:pos[i]}))});localStorage.setItem("tarotHistory",JSON.stringify(h.slice(0,50)))}
+function renderHistory(){let h=JSON.parse(localStorage.getItem("tarotHistory")||"[]");$("historyList").innerHTML=h.length?h.map((v,i)=>`<div class="historyitem"><button data-history="${i}">${escapeHtml(v.date)} — ${v.items.map(x=>cards[x.id].name+(x.rev?"（逆）":"")).join(" / ")}</button><div class="muted">${escapeHtml(v.question||"質問なし")} ・ ${v.items.length}枚引き</div></div>`).join(""):"<p class='muted'>まだ履歴はありません。占いをすると、ここに記録されます。</p>";document.querySelectorAll("[data-history]").forEach(b=>b.onclick=()=>{let v=h[+b.dataset.history];let cs=v.items.map(x=>cards[x.id]);drawn=v.items.map(x=>({card:cards[x.id],rev:x.rev}));$("question").value=v.question||"";spread=v.spread;$("result").innerHTML=makeReading(cs,v.items.map(x=>x.pos));$("result").scrollIntoView({behavior:"smooth"})})}
+function renderLibrary(){let g=$("libraryGrid");g.innerHTML=cards.map(c=>`<button class="card" data-card="${c.id}" style="background:none;border:0;color:inherit;padding:0">${tarotFace(c)}<div class="cardname">${c.name}</div></button>`).join("");g.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>{let c=cards[+b.dataset.card];$("cardDetail").innerHTML=`<h3>${c.name} / ${c.en}</h3><p><strong>象徴：</strong>${c.major?c.up:c.theme}</p><p><strong>正位置：</strong>${c.up}</p><p><strong>逆位置：</strong>${c.rev}</p><p><strong>分類：</strong>${c.major?"大アルカナ":c.element}</p>`;$("cardDetail").scrollIntoView({behavior:"smooth"})})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["draw","library","history"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==b.dataset.view));if(b.dataset.view==="history")renderHistory();if(b.dataset.view==="library")renderLibrary()});
+document.querySelectorAll(".spread").forEach(b=>b.onclick=()=>{spread=b.dataset.spread;document.querySelectorAll(".spread").forEach(x=>x.classList.toggle("selected",x===b))});
+$("shuffleBtn").onclick=shuffle;$("drawBtn").onclick=draw;$("clearHistory").onclick=()=>{if(confirm("占い履歴をすべて削除しますか？")){localStorage.removeItem("tarotHistory");renderHistory()}};
+let startX=0;const deckEl=$("deck");deckEl.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});deckEl.addEventListener("touchend",e=>{if(Math.abs(e.changedTouches[0].clientX-startX)>18)shuffle()},{passive:true});deckEl.addEventListener("pointerdown",()=>{});
+$("deck").innerHTML=`<svg viewBox="0 0 200 320"><rect width="200" height="320" fill="#1b1438"/><ellipse cx="100" cy="160" rx="105" ry="140" fill="url(#glow)"/><g class="frame"><rect x="6" y="6" width="188" height="308" rx="10"/><rect x="15" y="15" width="170" height="290" rx="6"/></g><g class="ink">${rays(100,160,62,84,36)+C(100,160,58)+C(100,160,44)+star(100,160,44,13,8,0)+moon(103,160,13)+moon(100,55,15)+star(100,265,17,6,8)+star(42,42,12,3,4)+star(158,42,12,3,4)+star(42,278,12,3,4)+star(158,278,12,3,4)}</g></svg>`;
+renderLibrary();
+</script></body></html>
